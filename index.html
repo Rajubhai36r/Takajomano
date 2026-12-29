@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#166534">
+  <meta name="description" content="২০২৭ সালের ৩৬৫ দিনের দৈনিক সঞ্চয় ট্র্যাকার">
+  <title>২০২৭ Savings Challenge</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="hero">
+      <div class="eyebrow">365 DAYS • 2027</div>
+      <h1>আমার সঞ্চয় চ্যালেঞ্জ</h1>
+      <p>প্রতিদিন আগের দিনের চেয়ে ১ টাকা বেশি জমাও।</p>
+    </header>
+
+    <section class="dashboard" aria-label="সঞ্চয়ের সারাংশ">
+      <article class="stat stat-main">
+        <span>মোট জমা</span>
+        <strong id="total">৳০</strong>
+      </article>
+      <article class="stat">
+        <span>লক্ষ্যমাত্রা</span>
+        <strong>৳৬৬,৭৯৫</strong>
+      </article>
+      <article class="stat">
+        <span>বাকি টাকা</span>
+        <strong id="remaining">৳৬৬,৭৯৫</strong>
+      </article>
+      <article class="stat">
+        <span>সম্পন্ন দিন</span>
+        <strong id="completed">০ / ৩৬৫</strong>
+      </article>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-heading">
+        <span>সঞ্চয়ের অগ্রগতি</span>
+        <strong id="percent">০%</strong>
+      </div>
+      <div class="progress-track"><div id="progress" class="progress-fill"></div></div>
+      <div class="progress-foot">
+        <span id="days-left">বাকি ৩৬৫ দিন</span>
+        <span>লক্ষ্য: ৳৬৬,৭৯৫</span>
+      </div>
+    </section>
+
+    <section class="instructions">
+      <strong>কীভাবে ব্যবহার করবে?</strong>
+      <p>যেদিন টাকা জমাবে, সেই দিনের ঘরে একবার চাপ দাও। জমা হয়ে গেলে ❌ দেখা যাবে। ভুল করে জমা মার্ক তুলে ফেলতে একই ঘরে পরপর ৩ বার চাপতে হবে। অন্য দিনের ঘরে চাপলে কাউন্ট আবার শুরু হবে।</p>
+      <div id="notice" class="notice" role="status" aria-live="polite">শুরু করতে যেকোনো দিনের ঘরে চাপ দাও।</div>
+    </section>
+
+    <section class="tracker-section">
+      <div class="section-heading">
+        <div>
+          <h2>দিন ১–৩৬৫</h2>
+          <p>প্রতিটি ঘরে দিনের নম্বর ও জমার পরিমাণ</p>
+        </div>
+        <button id="reset" class="reset-btn" type="button">সব রিসেট</button>
+      </div>
+      <div id="days" class="days-grid"></div>
+    </section>
+
+    <footer>তোমার সঞ্চয়ের হিসাব এই ডিভাইসের ব্রাউজারে সেভ থাকবে।</footer>
+  </main>
+  <script src="script.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
